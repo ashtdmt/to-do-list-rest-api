@@ -1,0 +1,56 @@
+### REST API Endpoint Client Tests (Collaborative To-Do Application)
+@baseUrl = http://localhost:5000/api/tasks
+
+### 1. CREATE TASK (POST /api/tasks) - Valid Payload
+# @name createTask
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Complete CSE 230A REST API Implementation",
+  "description": "Engineer Node.js, Express, and MongoDB backend with CRUD endpoints.",
+  "isCompleted": false,
+  "dueDate": "2026-12-20T18:00:00.000Z"
+}
+
+###
+
+### 2. CREATE TASK (POST /api/tasks) - Invalid Payload (400 Bad Request Test)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "description": "Missing title attribute to trigger validation failure"
+}
+
+###
+
+### 3. READ ALL TASKS (GET /api/tasks)
+GET {{baseUrl}}
+
+###
+
+### 4. READ FILTERED TASKS (GET /api/tasks?completed=true)
+GET {{baseUrl}}?completed=true
+
+###
+
+### 5. READ INDIVIDUAL TASK (GET /api/tasks/:id)
+# Note: Replace {{createTask.response.body.data.id}} with actual ID from POST
+GET {{baseUrl}}/657c1f8e9b1d2c3a4b5c6d7e
+
+###
+
+### 6. UPDATE TASK (PUT /api/tasks/:id)
+PUT {{baseUrl}}/657c1f8e9b1d2c3a4b5c6d7e
+Content-Type: application/json
+
+{
+  "isCompleted": true,
+  "description": "Task has been completed and verified with automated test suite."
+}
+
+###
+
+### 7. DELETE TASK (DELETE /api/tasks/:id)
+DELETE {{baseUrl}}/657c1f8e9b1d2c3a4b5c6d7e
